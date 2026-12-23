@@ -1,0 +1,236 @@
+<!DOCTYPE HTML>
+<html>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<head>
+    <title>Arturo Torres Damian</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lucida Console', Consolas, monospace;
+            font-size: 14px;
+            text-align: justify;
+            color: rgb(95, 245, 82);
+            background-image: url(1ae3f640985bcadaec54dcebae69f7f8.jpg);
+
+        }
+
+        .column {
+            position: relative;
+            float: left;
+            width: 50%
+        }
+
+        .row {
+            margin-left: 20%;
+            position: relative;
+            margin-top: 90px;
+            margin-right: 60px;
+        }
+
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .wrapper {
+            margin: 10px;
+        }
+
+        .glow {
+            color: rgb(0, 255, 0);
+            text-shadow: 0 0 10px #5ae966, 0 0 20px #08e600;
+            animation: glowPulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: 1.50;
+            }
+
+            to {
+                opacity: 2.25;
+            }
+        }
+
+        /* social media buttons */
+        #social_logos {
+            position: absolute;
+            cursor: pointer;
+            bottom: 30px;
+            left: 50px;
+            border-radius: 10px;
+
+        }
+
+        .github_logo {
+            background-color: rgb(95, 245, 82);
+            border-radius: 10px
+        }
+
+        .linkedin_logo {
+            border-radius: 9px;
+        }
+
+        .personal_logo {
+            position: fixed;
+            bottom: 430px;
+            right: 1540px;
+            height: 380px;
+
+        }
+
+        h1 {
+            font-size: 47px;
+        }
+
+        h2 {
+            font-size: 28px;
+        }
+
+        /* This is for the link for the list of project section */
+        ul.a {
+            list-style-type: square;
+        }
+
+        ul.a a:link {
+            color: rgb(95, 245, 82);
+        }
+
+        ul.a a:visited {
+            color: rgb(95, 245, 82);
+        }
+
+        ul.a a:hover {
+            color: rgb(95, 245, 82);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ROW START -->
+    <div class="row">
+
+        <!-- COLUMN 1 START: Welcome and About Me -->
+        <div class="column">
+
+            <!-- Column 1 wrapper START -->
+            <div class="wrapper">
+
+                <h1 class="glow">Welcome,</h1>
+                <p> Hello, I'm Arturo Torres Damian, an aspiring Chicano software developer. This website is where I
+                    show my experience and projects,and where I am learning and buidling my career towards software
+                    development
+                </p>
+
+                <h2 class="glow">About Me</h2>
+
+                <p>
+                    I have been learning frontend development with HTML, CSS, and JavaScript. I built this site as a
+                    testament to my growth, a place to showcase my projects, and a way to prepare for future
+                    opportunities in the tech industry. Beyond frontend development, I have also enjoyed working with
+                    databases and want to explore a little bit of everything to see what really sticks.
+                </p>
+
+                <p>
+                    Outside of programming, I’m a motorsports fan who enjoys watching races and sim racing. I also
+                    enjoy video games, especially shooters like CS2, and I’ve played a lot of Escape from
+                    Tarkov. Most importantly, I enjoy spending time with my friends, both online and in person.
+                </p>
+
+            </div>
+            <!-- Column 1 wrapper END -->
+
+        </div>
+        <!-- COLUMN 1 END -->
+
+
+        <!-- COLUMN 2 START: Projects and Skills -->
+        <div class="column" style="">
+
+            <!-- Column 2 wrapper START -->
+            <div class="wrapper">
+
+                <h2 class="glow">List of projects</h2>
+                <ul class="a">
+                    <li>
+                        <a href="https://github.com/huey704/Motor-Racing-Website" target="_blank">
+                            Motor racing website called RaceSync, it will allow you to track mulitple racing series. It
+                            will have the times and dates of each racing series.(WORK IN PROGRESS)
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+            <!-- Column 2 wrapper END -->
+
+            <!-- Skills START -->
+            <h2 class="glow"> Skills </h2>
+            <ul>
+                <li>
+                    <p>
+                        Python — Used in coursework and small personal projects for scripting and programming exercises.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Java — Used in coursework to practice object-oriented programming and application design.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        HTML & CSS — Used to build and style personal websites, with ongoing focus on improving
+                        responsive design.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Databases — Coursework experience with SQL and MongoDB, with ongoing personal-project experience
+                        using MongoDB for a health-tracking application.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        C — Used in systems programming coursework involving memory, pointers, and file operations.
+                    </p>
+                </li>
+            </ul>
+            <!-- Skills END -->
+
+        </div>
+        <!-- COLUMN 2 END -->
+
+
+        <!-- PERSONAL LOGO START -->
+        <div>
+            <img class="personal_logo" src="personal_logo_green-removebg-preview.png" alt="personal logo" height="190">
+        </div>
+        <!-- PERSONAL LOGO END -->
+
+    </div>
+    <!-- ROW END -->
+
+
+    <!-- SOCIAL LINKS START -->
+    <div id="social_logos">
+        <a href="https://github.com/huey704" target="_blank">
+            <img class="github_logo" src="github-mark.png" height="64" alt="Github logo">
+        </a>
+        <a href="https://www.linkedin.com/in/arturo-torres-a51495360/" target="_blank">
+            <img class="linkedin_logo" src="linkedin_image.png" height="64" alt="linkedin_logo logo">
+        </a>
+        <a href="mailto:arturotorresdamian1@gmail.com" target="_blank">
+            <img class="gmail_logo" src="image copy.png" height="64" alt="email">
+        </a>
+    </div>
+    <!-- SOCIAL LINKS END -->
+
+</body>
+
+</html>
+
+</html>

@@ -1,236 +1,359 @@
-<!DOCTYPE HTML>
-<html>
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Arturo Torres Damian</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arturo Torres Damian — Terminal</title>
+  <style>
+    :root {
+      --bg: #151C2F;
+      --panel: #1B2436;
+      --green: #4e9aed;
+      --green-dim: #8EA8FF;
+      --text: #f3f4f5;
+      --muted: #545E6B;
+      --line: #2A3A52;
+    }
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Lucida Console', Consolas, monospace;
-            font-size: 14px;
-            text-align: justify;
-            color: rgb(95, 245, 82);
-            background-image: url(1ae3f640985bcadaec54dcebae69f7f8.jpg);
+    * {
+      box-sizing: border-box;
+    }
 
-        }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(rgba(126, 184, 246, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126, 184, 246, .05) 1px, transparent 1px),
+        var(--bg);
+      background-size: 32px 32px;
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      line-height: 1.55;
+    }
 
-        .column {
-            position: relative;
-            float: left;
-            width: 50%
-        }
+    a {
+      color: var(--green);
+    }
 
-        .row {
-            margin-left: 20%;
-            position: relative;
-            margin-top: 90px;
-            margin-right: 60px;
-        }
+    .wrap {
+      width: 100%;
+      padding-inline: clamp(32px, 8vw, 96px);
+      margin: 0 auto;
+    }
 
-        .row:after {
-            content: "";
-            display: table;
-            clear: both;
-        }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+      padding-inline: clamp(32px, 8vw, 96px);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-        .wrapper {
-            margin: 10px;
-        }
+    .brand {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
 
-        .glow {
-            color: rgb(0, 255, 0);
-            text-shadow: 0 0 10px #5ae966, 0 0 20px #08e600;
-            animation: glowPulse 1.5s ease-in-out infinite alternate;
-        }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+    }
 
-        @keyframes glowPulse {
-            from {
-                opacity: 1.50;
-            }
+    nav a:hover {
+      color: var(--green);
+    }
 
-            to {
-                opacity: 2.25;
-            }
-        }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 40px;
+      padding: 70px 0 54px;
+      align-items: center;
+    }
 
-        /* social media buttons */
-        #social_logos {
-            position: absolute;
-            cursor: pointer;
-            bottom: 30px;
-            left: 50px;
-            border-radius: 10px;
+    .prompt {
+      color: var(--green-dim);
+      margin: 0 0 14px;
+      font-size: 14px;
+    }
 
-        }
+    h1 {
+      font-size: clamp(40px, 6vw, 74px);
+      line-height: .98;
+      margin: 0 0 20px;
+      color: var(--green);
+      text-shadow: 0 0 18px rgba(126, 184, 246, .35);
+    }
 
-        .github_logo {
-            background-color: rgb(95, 245, 82);
-            border-radius: 10px
-        }
+    h2 {
+      color: var(--green);
+      font-size: 28px;
+      margin: 0 0 16px;
+    }
 
-        .linkedin_logo {
-            border-radius: 9px;
-        }
+    p {
+      margin: 0 0 16px;
+      color: var(--text);
+    }
 
-        .personal_logo {
-            position: fixed;
-            bottom: 430px;
-            right: 1540px;
-            height: 380px;
+    .lede {
+      color: var(--muted);
+      max-width: 650px;
+    }
 
-        }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
 
-        h1 {
-            font-size: 47px;
-        }
+    .btn {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 1px solid var(--green);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-        h2 {
-            font-size: 28px;
-        }
+    .btn.primary {
+      background: var(--green);
+      color: #06110a;
+    }
 
-        /* This is for the link for the list of project section */
-        ul.a {
-            list-style-type: square;
-        }
+    .btn.ghost {
+      background: transparent;
+      color: var(--green);
+    }
 
-        ul.a a:link {
-            color: rgb(95, 245, 82);
-        }
+    .btn.ghost:hover {
+      background: rgba(78, 154, 237, .18);
+    }
 
-        ul.a a:visited {
-            color: rgb(95, 245, 82);
-        }
+    .terminal-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 0 40px rgba(126, 184, 246, .10);
+      padding: 22px;
+    }
 
-        ul.a a:hover {
-            color: rgb(95, 245, 82);
-        }
-    </style>
+    .terminal-bar {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .terminal-bar span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green-dim);
+      display: inline-block;
+    }
+
+    .terminal-bar span:nth-child(2) {
+      background: var(--muted);
+    }
+
+    .terminal-bar span:nth-child(3) {
+      background: #3d5a7a;
+    }
+
+    .prompt-line {
+      color: var(--green);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 20px;
+      min-height: 170px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      color: var(--green-dim);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 12px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      padding-inline: clamp(32px, 8vw, 96px);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--green);
+    }
+
+    @media (max-width: 820px) {
+
+      .hero,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 12px 0 0;
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <!-- ROW START -->
-    <div class="row">
+  <header>
+    <a class="brand" href="#">~/arturo</a>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+    </nav>
+  </header>
 
-        <!-- COLUMN 1 START: Welcome and About Me -->
-        <div class="column">
-
-            <!-- Column 1 wrapper START -->
-            <div class="wrapper">
-
-                <h1 class="glow">Welcome,</h1>
-                <p> Hello, I'm Arturo Torres Damian, an aspiring Chicano software developer. This website is where I
-                    show my experience and projects,and where I am learning and buidling my career towards software
-                    development
-                </p>
-
-                <h2 class="glow">About Me</h2>
-
-                <p>
-                    I have been learning frontend development with HTML, CSS, and JavaScript. I built this site as a
-                    testament to my growth, a place to showcase my projects, and a way to prepare for future
-                    opportunities in the tech industry. Beyond frontend development, I have also enjoyed working with
-                    databases and want to explore a little bit of everything to see what really sticks.
-                </p>
-
-                <p>
-                    Outside of programming, I’m a motorsports fan who enjoys watching races and sim racing. I also
-                    enjoy video games, especially shooters like CS2, and I’ve played a lot of Escape from
-                    Tarkov. Most importantly, I enjoy spending time with my friends, both online and in person.
-                </p>
-
-            </div>
-            <!-- Column 1 wrapper END -->
-
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="prompt">$ whoami</p>
+        <h1>Arturo<br>Torres Damian</h1>
+        <p class="lede">Computer Science student. Frontend learner, database curious, and project builder. Currently
+          looking for an internship or new-grad role.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">view projects</a>
+          <a class="btn ghost" href="mailto:arturotorresdamian1@gmail.com">email me</a>
         </div>
-        <!-- COLUMN 1 END -->
+      </div>
+      <div class="terminal-card">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <p class="prompt-line">$ ls ~/projects</p>
+        <p><strong>RaceSync</strong> — motorsports schedule tracker (WIP)<br>
+          <strong>Chat Server/Client</strong> — Python TCP sockets + threading<br>
+          <strong>MongoDB Movie Tracker</strong> — coursework console app<br>
+          <strong>This site</strong> — HTML/CSS
+        </p>
+        <p class="prompt-line">$ _</p>
+      </div>
+    </section>
 
-
-        <!-- COLUMN 2 START: Projects and Skills -->
-        <div class="column" style="">
-
-            <!-- Column 2 wrapper START -->
-            <div class="wrapper">
-
-                <h2 class="glow">List of projects</h2>
-                <ul class="a">
-                    <li>
-                        <a href="https://github.com/huey704/Motor-Racing-Website" target="_blank">
-                            Motor racing website called RaceSync, it will allow you to track mulitple racing series. It
-                            will have the times and dates of each racing series.(WORK IN PROGRESS)
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-            <!-- Column 2 wrapper END -->
-
-            <!-- Skills START -->
-            <h2 class="glow"> Skills </h2>
-            <ul>
-                <li>
-                    <p>
-                        Python — Used in coursework and small personal projects for scripting and programming exercises.
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        Java — Used in coursework to practice object-oriented programming and application design.
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        HTML & CSS — Used to build and style personal websites, with ongoing focus on improving
-                        responsive design.
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        Databases — Coursework experience with SQL and MongoDB, with ongoing personal-project experience
-                        using MongoDB for a health-tracking application.
-                    </p>
-                </li>
-                <li>
-                    <p>
-                        C — Used in systems programming coursework involving memory, pointers, and file operations.
-                    </p>
-                </li>
-            </ul>
-            <!-- Skills END -->
-
-        </div>
-        <!-- COLUMN 2 END -->
-
-
-        <!-- PERSONAL LOGO START -->
+    <section id="about">
+      <div class="hero" style="grid-template-columns: auto 1fr; gap: 24px; padding-top: 20px;">
         <div>
-            <img class="personal_logo" src="personal_logo_green-removebg-preview.png" alt="personal logo" height="190">
+          <h2>About</h2>
         </div>
-        <!-- PERSONAL LOGO END -->
+        <div>
+          <p>I'm a Computer Science student at Sacramento State. I've been learning frontend development with HTML, CSS, and JavaScript, and I've built small projects to practice what I'm learning. I've also worked with databases and want to explore a little bit of everything to see what really sticks.</p>
+          <p>Outside of code, I'm a motorsports fan who enjoys watching races and sim racing, and I enjoy spending time with friends.</p>
+        </div>
+      </div>
+    </section>
 
-    </div>
-    <!-- ROW END -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <div class="tag">WIP</div>
+          <h3>RaceSync</h3>
+          <p>Track multiple motorsports racing series, including schedules and dates. <a
+              href="https://github.com/huey704/Motor-Racing-Website">GitHub →</a></p>
+        </article>
+        <article class="card">
+          <div class="tag">CSC138</div>
+          <h3>Chat Server/Client</h3>
+          <p>Python TCP socket server/client with multiple clients, threading, and per-user logging.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Coursework</div>
+          <h3>MongoDB Movie Tracker</h3>
+          <p>Console-based movie tracker using MongoDB to add and delete records.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Personal</div>
+          <h3>This Website</h3>
+          <p>Built with HTML and CSS, focused on clear content and a simple layout.</p>
+        </article>
+      </div>
+    </section>
 
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Java</span>
+        <span class="skill">C</span>
+        <span class="skill">SQL</span>
+        <span class="skill">MongoDB</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Jira</span>
+      </div>
+    </section>
+  </main>
 
-    <!-- SOCIAL LINKS START -->
-    <div id="social_logos">
-        <a href="https://github.com/huey704" target="_blank">
-            <img class="github_logo" src="github-mark.png" height="64" alt="Github logo">
-        </a>
-        <a href="https://www.linkedin.com/in/arturo-torres-a51495360/" target="_blank">
-            <img class="linkedin_logo" src="linkedin_image.png" height="64" alt="linkedin_logo logo">
-        </a>
-        <a href="mailto:arturotorresdamian1@gmail.com" target="_blank">
-            <img class="gmail_logo" src="image copy.png" height="64" alt="email">
-        </a>
-    </div>
-    <!-- SOCIAL LINKS END -->
-
+  <footer>
+    <span>© 2026 Arturo Torres Damian</span>
+    <span><a href="https://github.com/huey704">GitHub</a> · <a
+        href="https://www.linkedin.com/in/arturo-torres-a51495360/">LinkedIn</a> · <a
+        href="mailto:arturotorresdamian1@gmail.com">Email</a></span>
+  </footer>
 </body>
-
-</html>
 
 </html>
