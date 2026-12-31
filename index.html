@@ -37,7 +37,7 @@
     }
 
     .wrap {
-      width: 100%;
+      max-width: 1350px;
       padding-inline: clamp(32px, 8vw, 96px);
       margin: 0 auto;
     }
@@ -276,6 +276,16 @@
       nav a {
         margin: 0 12px 0 0;
       }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .cursor {
+        animation: blink 1s step-end infinite;
+      }
     }
   </style>
 </head>
@@ -298,11 +308,10 @@
         <p class="lede">Computer Science student. Frontend learner, database curious, and project builder. Currently
           looking for an internship or new-grad role.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">view projects</a>
-          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">view resume</a>
-          <a class="btn ghost" href="https://github.com/huey704">GitHub</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/arturo-torres-a51495360/">LinkedIn</a>
-          <a class="btn ghost" href="mailto:arturotorresdamian1@gmail.com">Email</a>
+          <a class="btn ghost" href="ResumeOnePage(final version) copy.pdf" target="_blank" rel="noopener">Résumé</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/arturo-torres-a51495360/" target="_blank">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/huey704" target="_blank">GitHub</a>
+          <a class="btn ghost" href="mailto:arturotorresdamian1@gmail.com" target="_blank">Email</a>
         </div>
       </div>
       <div class="terminal-card">
@@ -323,8 +332,11 @@
           <h2>About</h2>
         </div>
         <div>
-          <p>I'm a Computer Science student at Sacramento State. I've been learning frontend development with HTML, CSS, and JavaScript, and I've built small projects to practice what I'm learning. I've also worked with databases and want to explore a little bit of everything to see what really sticks.</p>
-          <p>Outside of code, I'm a motorsports fan who enjoys watching races and sim racing, and I enjoy spending time with friends.</p>
+          <p>I'm a Computer Science student at Sacramento State. I've been learning frontend development with HTML, CSS,
+            and JavaScript, and I've built small projects to practice what I'm learning. I've also worked with databases
+            and want to explore a little bit of everything to see what really sticks.</p>
+          <p>Outside of code, I'm a motorsports fan who enjoys watching races and sim racing, and I enjoy spending time
+            with friends.</p>
         </div>
       </div>
     </section>
@@ -375,8 +387,8 @@
   <footer>
     <span>© 2026 Arturo Torres Damian</span>
     <div class="social-links">
-      <a href="https://github.com/huey704">GitHub</a>
       <a href="https://www.linkedin.com/in/arturo-torres-a51495360/">LinkedIn</a>
+      <a href="https://github.com/huey704">GitHub</a>
       <a href="mailto:arturotorresdamian1@gmail.com">Email</a>
     </div>
   </footer>
